@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<title>친환경 건설 구조물 프롬프트 만들기</title>
+<meta name="claude:search" content="초등학교 5학년 모둠이 태블릿 하나로 캔바 AI에 넣을 친환경 건축물 그림 프롬프트를 단계별로 만드는 디지털 활동지입니다. 건물 종류와 장소를 고르고, 재생에너지·재활용·친환경 자재·생태 공간을 쓴 뒤 최종 문장을 복사합니다. 연두색 학습 앱 느낌입니다.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<style>
+:root{--bg:#f3f8ee;--card:#fff;--ink:#23342a;--sub:#5d7064;--line:#cfdcc6;--main:#2f7d4f;--mainink:#fff;--soft:#e2f1d9;--warn:#fff1c9;--warnink:#7a5a00;--c1:#e0a100;--c2:#2b7fb8;--c3:#8a6a3b;--c4:#c0508a}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#17211b;--card:#1f2d25;--ink:#e8f2e6;--sub:#a3b7a8;--line:#35493c;--main:#5cc183;--mainink:#0f2418;--soft:#2a4032;--warn:#4a3d12;--warnink:#ffe08a}}
+*{box-sizing:border-box}
+:root{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"Jua","Noto Sans KR","Apple SD Gothic Neo","Malgun Gothic",sans-serif;font-size:19px;line-height:1.55}
+.wrap{max-width:900px;margin:0 auto;padding:14px 16px 40px}
+h1{font-size:26px;margin:6px 0 2px}
+.tag{color:var(--sub);font-size:16px;margin:0 0 10px}
+.dots{display:flex;gap:6px;margin:10px 0 14px}
+.dot{flex:1;height:34px;border-radius:10px;border:2px solid var(--line);background:var(--card);color:var(--sub);font:inherit;font-size:14px;cursor:pointer;padding:0}
+.dot.on{background:var(--main);color:var(--mainink);border-color:var(--main)}
+.dot.done{background:var(--soft);color:var(--ink)}
+.card{background:var(--card);border:2px solid var(--line);border-radius:18px;padding:18px 18px 20px}
+h2{font-size:24px;margin:0 0 4px}
+.rule{background:var(--warn);color:var(--warnink);border-radius:12px;padding:8px 12px;font-size:17px;margin:8px 0 14px}
+.ex{border-left:6px solid var(--main);background:var(--soft);padding:8px 12px;border-radius:0 12px 12px 0;margin:8px 0 14px;font-size:17px}
+.slot{margin:14px 0}
+.slot label{display:block;font-size:18px;margin-bottom:6px;color:var(--main)}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:8px}
+.chip{font:inherit;font-size:17px;border:2px solid var(--line);background:var(--card);color:var(--ink);border-radius:999px;padding:8px 14px;min-height:44px;cursor:pointer}
+.chip.on{background:var(--main);color:var(--mainink);border-color:var(--main)}
+input[type=text],textarea{width:100%;font:inherit;font-size:19px;padding:10px 12px;border:2px solid var(--line);border-radius:12px;background:var(--card);color:var(--ink)}
+input:focus,textarea:focus,button:focus-visible{outline:3px solid var(--c2);outline-offset:2px}
+.live{margin-top:16px;background:var(--bg);border:2px dashed var(--main);border-radius:14px;padding:12px 14px;font-size:20px}
+.live small{display:block;color:var(--sub);font-size:14px}
+b{color:var(--main);border-bottom:3px solid var(--soft)}
+.bl{color:var(--sub);letter-spacing:2px}
+.nav{display:flex;justify-content:space-between;gap:10px;margin-top:16px}
+.btn{font:inherit;font-size:20px;border-radius:14px;border:2px solid var(--main);background:var(--card);color:var(--main);padding:12px 22px;min-height:52px;cursor:pointer}
+.btn.pri{background:var(--main);color:var(--mainink)}
+.btn.big{font-size:24px;padding:16px 28px;width:100%}
+.s1{border-color:var(--c1)}.s2{border-color:var(--c2)}.s3{border-color:var(--c3)}.s4{border-color:var(--c4)}
+.sent{padding:10px 12px;border-radius:12px;margin:8px 0;background:var(--bg);font-size:19px}
+.sent em{font-style:normal;color:var(--sub);font-size:14px;display:block}
+.sent.miss{background:var(--warn);color:var(--warnink)}
+h3{font-size:20px;margin:18px 0 6px}
+.toast{position:fixed;left:50%;bottom:calc(24px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);background:var(--main);color:var(--mainink);padding:12px 22px;border-radius:999px;font-size:20px;opacity:0;pointer-events:none;transition:opacity .2s}
+.toast.show{opacity:1}
+.mini{background:none;border:none;color:var(--sub);font:inherit;font-size:15px;text-decoration:underline;cursor:pointer;margin-top:18px}
+a.btn{display:inline-block;text-decoration:none;text-align:center}
+</style>
+</head>
+<body>
+<div class="wrap">
+<h1>🌱 친환경 건설 구조물 프롬프트 만들기</h1>
+<p class="tag">캔바 AI에 넣을 그림 설명글을 모둠이 함께 만들어요.</p>
+<div class="dots" id="dots"></div>
+<div class="card" id="card"></div>
+<div class="nav"><button class="btn" id="prev">◀ 이전</button><button class="btn pri" id="next">다음 ▶</button></div>
+<button class="mini" id="reset">처음부터 다시 하기</button>
+</div>
+<div class="toast" id="toast">복사했어요! 캔바에 붙여 넣으세요 ✅</div>
+<script>
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const P={'을':['을','를'],'이':['이','가'],'은':['은','는']};
+function josa(w,t){const c=w.charCodeAt(w.length-1)-44032;if(c<0||c>11171)return t==='로'?'로':P[t][1];const b=c%28;if(t==='로')return(b===0||b===8)?'로':'으로';return P[t][b?0:1]}
+let S={},step=0;
+try{S=JSON.parse(localStorage.getItem('eco-s')||'{}');step=+localStorage.getItem('eco-step')||0}catch(e){}
+const save=()=>{try{localStorage.setItem('eco-s',JSON.stringify(S));localStorage.setItem('eco-step',step)}catch(e){}};
+const val=k=>(S[k]||'').trim();
+// 문장 만들기: g=값, j=값+조사
+const SENT={
+ a:{n:'① 구조물과 장소',f:(g,j)=>`${g('place')}에 있는 ${j('kind','을')} 그려 줘.`},
+ b:{n:'② 전체 모습',f:(g,j)=>`전체 모습은 ${j('shape','을')} 닮았고, ${g('mood')} 분위기이다.`},
+ c:{n:'③ 재생에너지',f:(g,j)=>`건물의 ${g('e1')}에 ${j('e2','을')} 설치하여 ${g('e3')}에 사용한다.`},
+ d:{n:'④ 자원 재활용',f:(g,j)=>`${j('r1','을')} ${g('r2')} ${g('r3')}에 다시 사용한다.`},
+ e:{n:'⑤ 친환경 자재',f:(g,j)=>`건물의 ${j('m1','은')} ${j('m2','로')} 만들고, ${g('m3')} 장점이 있다.`},
+ f:{n:'⑥ 생태 환경',f:(g,j)=>`건물의 ${g('b1')}에 ${j('b2','을')} 만들어 ${j('b3','이')} 살아갈 수 있도록 한다.`}
+};
+const KEYS={a:['place','kind'],b:['shape','mood'],c:['e1','e2','e3'],d:['r1','r2','r3'],e:['m1','m2','m3'],f:['b1','b2','b3']};
+function build(id,html){
+ const g=k=>{const v=val(k);return v?(html?`<b>${esc(v)}</b>`:v):(html?'<span class="bl">＿＿＿</span>':'＿＿＿')};
+ const j=(k,t)=>{const v=val(k);if(!v)return g(k)+(html?'<span class="bl">'+({'을':'을(를)','이':'이(가)','은':'은(는)','로':'(으)로'})[t]+'</span>':'');return g(k)+josa(v,t)};
+ return SENT[id].f(g,j)}
+const done=id=>KEYS[id].every(k=>val(k));
+const X={ // 선택 아이디어
+ place:['숲속','바닷가','도심','섬','산기슭','강 위','공원 안','미래 도시'],
+ kind:['학교','도서관','아파트','병원','놀이터','다리','경기장','연구소','체험관'],
+ shape:['나뭇잎','꽃','파도','벌집','고래','나무','둥근 돔','계단형 건물'],
+ mood:['밝고 따뜻한','미래적인','자연스러운','포근한'],
+ e1:['지붕','벽','창문','마당'],e2:['태양광 패널','투명 태양광 창','소형 풍력 발전기','지열 시설','태양광 가로등'],e3:['교실에 필요한 전기','따뜻한 물','냉난방','밤길 조명'],
+ r1:['빗물','생활용수','음식물 쓰레기','폐목재','페트병','폐타이어','철거 벽돌'],r2:['투명 탱크에 모아','깨끗하게 정화하여','퇴비로 바꾸어','새 물건으로 만들어'],r3:['옥상 텃밭과 화단','화장실','의자','놀이터 바닥','텃밭 비료'],
+ m1:['벽','기둥','바닥','지붕','가구'],m2:['대나무','재활용 목재','흙벽돌','저탄소 콘크리트','재활용 유리','코르크','볏짚 단열재'],m3:['탄소를 줄이는','따뜻하게 지켜 주는','다시 쓸 수 있는','자연스러운 느낌을 주는'],
+ b1:['옥상','벽','마당','길 주변'],b2:['옥상 정원','수직 정원','작은 연못','빗물 정원','토종 꽃밭','곤충 호텔','새집','동물 이동 통로'],b3:['나비와 벌','새','개구리','작은 곤충']
+};
+const STEPS=[
+ {t:'1. 기본 모습 정하기',cls:'',rule:'어떤 건물을, 어디에, 어떤 모양으로 만들까요? 버튼을 누르거나 직접 써도 돼요.',sent:['a','b'],ex:'숲속에 있는 학교, 나뭇잎을 닮았고 밝고 따뜻한 분위기',slots:[['place','세워질 장소는?'],['kind','건축물 종류는?'],['shape','무엇을 닮은 모양인가요?'],['mood','어떤 분위기인가요?']]},
+ {t:'2. 재생에너지',cls:'s1',rule:'햇빛, 바람, 땅의 열처럼 쓰고 또 생기는 에너지로 전기를 만들어요.',sent:['c'],ex:'건물의 지붕에 태양광 패널을 설치하여 교실에 필요한 전기에 사용한다.',slots:[['e1','건물의 어디에?'],['e2','무엇을 설치할까요?'],['e3','어디에 사용할까요?']]},
+ {t:'3. 자원 재활용',cls:'s2',rule:'버리는 물건과 물을 모아서 다시 쓰는 방법을 생각해요.',sent:['d'],ex:'빗물을 투명 탱크에 모아 옥상 텃밭과 화단에 다시 사용한다.',slots:[['r1','어떤 자원을?'],['r2','어떻게 바꾸거나 모을까요?'],['r3','어디에 다시 쓸까요?']]},
+ {t:'4. 친환경 건설 자재',cls:'s3',rule:'지구에 부담을 덜 주는 재료로 건물을 지어요.',sent:['e'],ex:'건물의 벽은 흙벽돌로 만들고, 따뜻하게 지켜 주는 장점이 있다.',slots:[['m1','건물의 어느 부분?'],['m2','어떤 재료로 만들까요?'],['m3','어떤 좋은 점이 있나요?']]},
+ {t:'5. 생태 환경 만들기',cls:'s4',rule:'식물과 동물이 함께 살 수 있는 공간을 만들어 줘요.',sent:['f'],ex:'건물의 옥상에 작은 연못을 만들어 개구리가 살아갈 수 있도록 한다.',slots:[['b1','건물의 어디에?'],['b2','어떤 공간을 만들까요?'],['b3','누가 살아갈까요?']]},
+ {t:'6. 프롬프트 초안 확인',cls:'',draft:1},
+ {t:'7. 최종 프롬프트 완성',cls:'',fin:1}
+];
+const EXTRA={comp:['건물 전체가 한눈에 보이는 넓은 시점','위에서 비스듬히 내려다본 모습','정면에서 본 모습','건물과 주변 자연이 함께 보이는 모습'],
+ style:['실제 건축 사진처럼 사실적인 모습','3D 건축 렌더링','밝은 동화 일러스트','부드러운 수채화','아이소메트릭 미니어처'],
+ more:['맑은 낮과 푸른 하늘','친환경 시설이 선명하게 보이도록','학생과 주민이 이용하는 모습','새와 나비가 날아다니는 모습','글자와 로고는 넣지 않기']};
+const card=document.getElementById('card');
+function dots(){document.getElementById('dots').innerHTML=STEPS.map((s,i)=>`<button class="dot ${i===step?'on':i<step?'done':''}" data-go="${i}" aria-label="${esc(s.t)}">${i+1}</button>`).join('')}
+function chips(k){return `<div class="chips">${X[k].map(o=>`<button class="chip ${val(k)===o?'on':''}" data-k="${k}" data-v="${esc(o)}">${esc(o)}</button>`).join('')}</div>`}
+function liveHtml(s){return s.sent.map(id=>`<div>${build(id,true)}</div>`).join('')}
+function finalText(){
+ const body=Object.keys(SENT).filter(done).map(id=>build(id,false)).join(' ');
+ const ex=[S.style,S.comp,...(S.more||[]),(S.extra||'').trim()].filter(Boolean).join(', ');
+ return (body+(ex?' '+ex+'.':'')).trim()}
+function render(){
+ const s=STEPS[step];dots();
+ document.getElementById('prev').style.visibility=step?'visible':'hidden';
+ document.getElementById('next').style.display=step<STEPS.length-1?'':'none';
+ card.className='card '+(s.cls||'');
+ let h=`<h2>${s.t}</h2>`;
+ if(s.slots){
+  h+=`<div class="rule">${s.rule}</div><div class="ex">💡 예시: ${esc(s.ex)}</div>`;
+  s.slots.forEach(([k,l])=>{h+=`<div class="slot"><label>${l}</label>${chips(k)}<input type="text" data-in="${k}" value="${esc(S[k]||'')}" placeholder="직접 써도 좋아요"></div>`});
+  h+=`<div class="live"><small>우리 모둠 문장</small><div id="live">${liveHtml(s)}</div></div>`;
+ }else if(s.draft){
+  h+=`<div class="rule">우리가 쓴 내용이 이어졌어요. 빈칸이 있으면 눌러서 돌아가 채워요.</div>`;
+  Object.keys(SENT).forEach(id=>{const ok=done(id);const st=['a','b'].includes(id)?0:'cdef'.indexOf(id)+1;
+   h+=`<div class="sent ${ok?'':'miss'}"><em>${SENT[id].n}</em>${build(id,true)}${ok?'':` <button class="chip" data-go="${st}">채우러 가기</button>`}</div>`});
+  h+=`<p>이제 그림 모양을 정해 볼까요? <b>다음</b>을 눌러요.</p>`;
+ }else{
+  h+=`<div class="rule">그림의 구도, 스타일, 더하고 싶은 것을 골라요. 글자는 직접 고쳐도 돼요.</div>`;
+  h+=`<h3>화면 구도 (하나 고르기)</h3><div class="chips">${EXTRA.comp.map(o=>`<button class="chip ${S.comp===o?'on':''}" data-x="comp" data-v="${esc(o)}">${o}</button>`).join('')}</div>`;
+  h+=`<h3>그림 스타일 (하나 고르기)</h3><div class="chips">${EXTRA.style.map(o=>`<button class="chip ${S.style===o?'on':''}" data-x="style" data-v="${esc(o)}">${o}</button>`).join('')}</div>`;
+  h+=`<h3>더 구체적으로 (여러 개 고르기)</h3><div class="chips">${EXTRA.more.map(o=>`<button class="chip ${(S.more||[]).includes(o)?'on':''}" data-m="${esc(o)}">${o}</button>`).join('')}</div>`;
+  h+=`<input type="text" data-ex="1" value="${esc(S.extra||'')}" placeholder="더 넣고 싶은 말이 있나요? 직접 써 보세요">`;
+  h+=`<h3>📝 캔바에 넣을 최종 프롬프트</h3><textarea id="fin" rows="9"></textarea>`;
+  h+=`<div class="nav"><button class="btn big pri" id="copy">📋 복사하기</button></div>`;
+  h+=`<div class="nav"><a class="btn big" href="https://www.canva.com" target="_blank" rel="noopener">캔바 열기 (새 창)</a></div>`;
+  h+=`<p class="tag">캔바에서 <b>AI 이미지</b> 도구를 열고 붙여넣기(길게 누르기)를 해요. 마음에 안 들면 장소·모양·재료·구도를 더 자세히 고쳐서 다시 만들어요.</p>`;
+ }
+ card.innerHTML=h;
+ if(s.fin)document.getElementById('fin').value=finalText();
+ window.scrollTo(0,0);save();
+}
+function refreshLive(){const s=STEPS[step];const l=document.getElementById('live');if(l)l.innerHTML=liveHtml(s);
+ card.querySelectorAll('.chip[data-k]').forEach(c=>c.classList.toggle('on',val(c.dataset.k)===c.dataset.v));save()}
+function toast(){const t=document.getElementById('toast');t.classList.add('show');setTimeout(()=>t.classList.remove('show'),2200)}
+function copyText(t){
+ const fb=()=>{const f=document.getElementById('fin');f.focus();f.select();try{document.execCommand('copy');toast()}catch(e){}};
+ if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(t).then(toast,fb);else fb()}
+card.addEventListener('click',e=>{
+ const c=e.target.closest('button');if(!c)return;
+ if(c.dataset.k){S[c.dataset.k]=c.dataset.v;const i=card.querySelector(`[data-in="${c.dataset.k}"]`);i.value=c.dataset.v;refreshLive()}
+ else if(c.dataset.x){S[c.dataset.x]=S[c.dataset.x]===c.dataset.v?'':c.dataset.v;render();}
+ else if(c.dataset.m){const a=S.more||[];S.more=a.includes(c.dataset.m)?a.filter(x=>x!==c.dataset.m):[...a,c.dataset.m];render()}
+ else if(c.dataset.go){step=+c.dataset.go;render()}
+ else if(c.id==='copy'){copyText(document.getElementById('fin').value)}
+});
+card.addEventListener('input',e=>{
+ if(e.target.dataset.in){S[e.target.dataset.in]=e.target.value;refreshLive()}
+ else if(e.target.dataset.ex){S.extra=e.target.value;document.getElementById('fin').value=finalText();save()}
+});
+document.getElementById('dots').addEventListener('click',e=>{const b=e.target.closest('[data-go]');if(b){step=+b.dataset.go;render()}});
+document.getElementById('prev').onclick=()=>{if(step>0){step--;render()}};
+document.getElementById('next').onclick=()=>{if(step<STEPS.length-1){step++;render()}};
+document.getElementById('reset').onclick=()=>{if(document.getElementById('reset').dataset.sure){S={};step=0;document.getElementById('reset').textContent='처음부터 다시 하기';delete document.getElementById('reset').dataset.sure;render()}else{const r=document.getElementById('reset');r.dataset.sure=1;r.textContent='정말 지울까요? 한 번 더 누르면 모두 지워져요';setTimeout(()=>{if(r.dataset.sure){delete r.dataset.sure;r.textContent='처음부터 다시 하기'}},4000)}};
+render();
+</script>
+</body>
+</html>
